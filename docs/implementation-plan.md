@@ -148,6 +148,16 @@ for menu data during discovery. This plan keeps the phase order of
 
 Open decision: the final model look (ADR-003).
 
+## 7. Phase 4–5 first pass (2026-12-09)
+
+- Hero on `/` with the vinish.dev layered burger, split bun, GSAP
+  ScrollTrigger separation, reversible scroll.
+- Camera pulls back while the layers separate; the intro block fades out.
+- Narrow screens use a wider camera frame. Reduced motion keeps the page
+  static and readable.
+- Still to do: captions per layer, kitchen scene, reassembly, menu, mobile
+  performance test on a real device.
+
 ## 7. What Phase 1 does not change
 
 No application code, no dependency install, no `app/` edits. Only `docs/`

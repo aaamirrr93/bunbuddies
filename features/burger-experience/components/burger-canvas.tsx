@@ -1,7 +1,7 @@
 "use client";
 
 import { Suspense } from "react";
-import { Canvas } from "@react-three/fiber";
+import { Canvas, type RootState } from "@react-three/fiber";
 import { ContactShadows, OrbitControls, useProgress } from "@react-three/drei";
 import { BurgerModel, type PartsReadyHandler } from "../models/burger-model";
 import { SceneLighting } from "../models/scene-lighting";
@@ -12,19 +12,21 @@ type BurgerCanvasProps = {
   hidden?: readonly IngredientId[];
   onPartsReady?: PartsReadyHandler;
   interactive?: boolean;
+  cameraPosition?: [number, number, number];
+  cameraFov?: number;
+  onCanvasCreated?: (state: RootState) => void;
 };
 
 function LoadProgress() {
   const { active, progress } = useProgress();
-  const visible = active;
   return (
     <div
-      aria-hidden={!visible}
+      aria-hidden={!active}
       className={`pointer-events-none absolute inset-x-0 bottom-4 flex justify-center text-xs text-muted-foreground transition-opacity ${
-        visible ? "opacity-100" : "opacity-0"
+        active ? "opacity-100" : "opacity-0"
       }`}
     >
-      {visible ? `در حال بارگذاری مدل… ${Math.round(progress)}%` : null}
+      {active ? `در حال بارگذاری مدل… ${Math.round(progress)}%` : null}
     </div>
   );
 }
@@ -34,13 +36,17 @@ export function BurgerCanvas({
   hidden,
   onPartsReady,
   interactive = true,
+  cameraPosition = [0, 1.15, 2.5],
+  cameraFov = 32,
+  onCanvasCreated,
 }: BurgerCanvasProps) {
   return (
     <div className="relative h-full w-full">
       <Canvas
         dpr={[1, 2]}
-        camera={{ position: [0, 1.15, 2.5], fov: 32 }}
+        camera={{ position: cameraPosition, fov: cameraFov }}
         gl={{ antialias: true, alpha: true }}
+        onCreated={onCanvasCreated}
       >
         <SceneLighting />
         <Suspense fallback={null}>

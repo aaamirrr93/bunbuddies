@@ -41,7 +41,7 @@ module.
 ## ADR-003 — Burger model route (pending user choice)
 
 **Date:** 2026-12-09
-**Status:** open
+**Status:** accepted
 
 **Context.** No free, realistic GLB with independently separable, correctly
 named ingredients and a clear commercial licence was found. See
@@ -58,7 +58,14 @@ split. Sketchfab models could not be downloaded (account required).
 - C. Pay for a high-detail exploded PBR model (licence to be bought).
 - D. Author a procedural burger in R3F from primitives + CC0 PBR textures.
 
-**Decision (provisional).** Kenney burger is the working model for Phases 4–7,
-so the animation pipeline is not blocked. The final look is still open: buy a
-high-detail model, retexture B, or build G. This needs the user's answer before
-the hero scene is approved.
+**Decision (2026-12-09, user reference images).** Use the **vinish.dev "Burger"**
+model (`public/models/burger/vinish-burger-layers.glb`, CC BY 4.0) as the hero
+model. It is the closest free match to the supplied photo: warm bun, textured
+patty, cheese, lettuce and tomato. Its single merged `Bun` mesh is split at
+runtime into `bun-top` / `bun-bottom` (`features/burger-experience/lib/split-mesh.ts`),
+so every layer can separate on scroll. Kenney stays as the fallback test model.
+
+**Consequences.** The credit line is shown in the hero, as CC BY requires. The
+onion group renders as a thin white band, so it is hidden. Model limits to
+revisit: the lettuce is a flat skirt instead of frilly leaves, and the patty is
+smooth. A paid model can replace it later through the same variant table.

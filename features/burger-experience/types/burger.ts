@@ -17,11 +17,13 @@ export type ModelCredit = {
 };
 
 export type BurgerVariant = {
-  id: "kenney" | "vinish";
+  id: "kenney" | "vinish" | "layered";
   label: string;
   url: string;
   /** Normalized model height in world units. */
   height: number;
   parts: Partial<Record<IngredientId, readonly string[]>>;
+  /** If set, split the merged "Bun" mesh at this height fraction (0–1). */
+  splitBun?: number;
   credit: ModelCredit;
 };

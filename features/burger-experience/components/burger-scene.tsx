@@ -1,10 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import type { RootState } from "@react-three/fiber";
 import { SITE } from "@/constants/site";
 import { KENNEY_BURGER } from "../constants/burger-variants";
 import type { PartsReadyHandler } from "../models/burger-model";
-import type { IngredientId } from "../types/burger";
+import type { BurgerVariant, IngredientId } from "../types/burger";
 import { BurgerCanvas } from "./burger-canvas";
 
 function supportsWebGL(): boolean {
@@ -17,15 +18,23 @@ function supportsWebGL(): boolean {
 }
 
 type BurgerSceneProps = {
+  variant?: BurgerVariant;
   hidden?: readonly IngredientId[];
   onPartsReady?: PartsReadyHandler;
   interactive?: boolean;
+  cameraPosition?: [number, number, number];
+  cameraFov?: number;
+  onCanvasCreated?: (state: RootState) => void;
 };
 
 export function BurgerScene({
+  variant = KENNEY_BURGER,
   hidden,
   onPartsReady,
   interactive = true,
+  cameraPosition,
+  cameraFov,
+  onCanvasCreated,
 }: BurgerSceneProps) {
   const [webgl] = useState(supportsWebGL);
 
@@ -45,10 +54,13 @@ export function BurgerScene({
 
   return (
     <BurgerCanvas
-      variant={KENNEY_BURGER}
+      variant={variant}
       hidden={hidden}
       onPartsReady={onPartsReady}
       interactive={interactive}
+      cameraPosition={cameraPosition}
+      cameraFov={cameraFov}
+      onCanvasCreated={onCanvasCreated}
     />
   );
 }

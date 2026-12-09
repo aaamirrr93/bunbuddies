@@ -38,6 +38,13 @@ Inspected with `scripts/inspect-glb.cjs`, then rendered in
 - **Sketchfab (B, D, E) was not tested.** Their download flow needs a signed-in
   Sketchfab account.
 
+### Final model for the hero (2026-12-09)
+
+`vinish.dev "Burger"` (`vinish-burger-layers.glb`, 377 KB, 8,539 tris,
+CC BY 4.0): ten material groups. Its single merged `Bun` mesh is split at
+runtime at 40% height into `bun-top` and `bun-bottom`. The onion group is
+hidden because it reads as a thin white band. Credit shows in the hero.
+
 ### Recommendation for the final model
 
 1. Build and tune the scroll story on **A (Kenney)** now: it proves every

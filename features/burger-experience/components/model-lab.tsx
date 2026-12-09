@@ -5,7 +5,11 @@ import dynamic from "next/dynamic";
 import { Card } from "@/components/ui/card";
 import { Container } from "@/components/shared/container";
 import { INGREDIENTS } from "../constants/ingredients";
-import { KENNEY_BURGER, VINISH_BURGER } from "../constants/burger-variants";
+import {
+  KENNEY_BURGER,
+  LAYERED_BURGER,
+  VINISH_BURGER,
+} from "../constants/burger-variants";
 import type { IngredientId } from "../types/burger";
 
 const BurgerCanvas = dynamic(
@@ -101,6 +105,22 @@ export function ModelLab() {
               {[...found.entries()]
                 .map(([id, count]) => `${id}=${count}`)
                 .join(", ") || "waiting…"}
+            </p>
+          </Card>
+
+          <Card className="gap-4 p-5">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h2 className="font-heading text-base font-medium">
+                {LAYERED_BURGER.label}
+              </h2>
+              <span className="text-xs text-muted-foreground">CC BY 4.0</span>
+            </div>
+            <div className="h-[min(60vh,420px)] w-full">
+              <BurgerCanvas variant={LAYERED_BURGER} interactive />
+            </div>
+            <p className="text-xs leading-relaxed text-muted-foreground">
+              Ten material groups: bun, crumb, sesame, patty, cheese, lettuce,
+              tomato, onion. Better match for the reference photo.
             </p>
           </Card>
 

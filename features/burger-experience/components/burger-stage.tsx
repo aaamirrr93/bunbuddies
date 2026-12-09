@@ -1,8 +1,9 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import type { RootState } from "@react-three/fiber";
 import type { PartsReadyHandler } from "../models/burger-model";
-import type { IngredientId } from "../types/burger";
+import type { BurgerVariant, IngredientId } from "../types/burger";
 
 const BurgerScene = dynamic(
   () => import("./burger-scene").then((module) => module.BurgerScene),
@@ -17,21 +18,33 @@ const BurgerScene = dynamic(
 );
 
 type BurgerStageProps = {
+  variant?: BurgerVariant;
   hidden?: readonly IngredientId[];
   onPartsReady?: PartsReadyHandler;
   interactive?: boolean;
+  cameraPosition?: [number, number, number];
+  cameraFov?: number;
+  onCanvasCreated?: (state: RootState) => void;
 };
 
 export function BurgerStage({
+  variant,
   hidden,
   onPartsReady,
   interactive = true,
+  cameraPosition,
+  cameraFov,
+  onCanvasCreated,
 }: BurgerStageProps) {
   return (
     <BurgerScene
+      variant={variant}
       hidden={hidden}
       onPartsReady={onPartsReady}
       interactive={interactive}
+      cameraPosition={cameraPosition}
+      cameraFov={cameraFov}
+      onCanvasCreated={onCanvasCreated}
     />
   );
 }
