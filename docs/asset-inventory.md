@@ -1,8 +1,8 @@
 # Bun Buddies — Asset Inventory (Phase 1 audit)
 
-Status: **research only.** No asset is downloaded, licensed or wired in yet.
-Every row must be updated with the real file, licence and size in Phase 3 and
-Phase 6.
+Status: **Phase 3 completed on 2026-12-09.** Two burger models are downloaded,
+verified and wired into a comparison page. The kitchen media is still research
+only. Every row will be updated again when the final model is approved.
 
 ## 1. Burger 3D model — the critical asset
 
@@ -15,30 +15,42 @@ requirements, so the user must choose a route.
 
 | # | Candidate | Licence | Separate parts | Quality | Status |
 | --- | --- | --- | --- | --- | --- |
-| A | [Kenney Food Kit](https://kenney.nl/assets/food-kit) ([itch listing](https://kenney-assets.itch.io/food-kit)) | **CC0** | Listing states the hamburger parts can be taken apart. Exact mesh names unverified. | Low-poly, flat palette, cartoon | Usable today, licence is safe. Would look "stylised", not photoreal. |
-| B | [Burger — Kinga Kroliczek, Sketchfab](https://sketchfab.com/3d-models/burger-98f925fd86004cd793381174606efd04) | **CC BY 4.0** | Author states ingredients are **not** joined; patty, cheese, tomato, pickles, lettuce named. Bun halves unverified. | 25.7k tris, coloured materials, no textures | Best licence/parts combination. Needs Sketchfab account download; needs retexturing. |
-| C | [Burger — Vinish.dev](https://vinish.dev/free-3d-models/food) → [burger.glb](https://models.vinish.dev/food/burger.glb) | CC BY 4.0 | Unverified | 8.5k tris, 369 KB, stylised with normal maps | Small and easy to test, but part separation is not confirmed. |
+| A | [Kenney Food Kit](https://kenney.nl/assets/food-kit) ([itch listing](https://kenney-assets.itch.io/food-kit)) | **CC0** | **Verified.** 6 separate meshes: `bun-bottom`, `bun-top`, `cheese`, `patty`, `salad`, `tomato`. | 294 tris, 34.5 KB, one shared texture atlas. Low-poly, cartoon. | **Downloaded and rendering.** Works with the part contract; looks stylised. |
+| B | [Burger — Kinga Kroliczek, Sketchfab](https://sketchfab.com/3d-models/burger-98f925fd86004cd793381174606efd04) | **CC BY 4.0** | Author states ingredients are **not** joined; patty, cheese, tomato, pickles, lettuce named. Bun halves unverified. | 25.7k tris, coloured materials, no textures | **Not tested.** Sketchfab download needs a signed-in account; there is no such account here. |
+| C | [Double Cheeseburger — Vinish.dev](https://vinish.dev/free-3d-models/fast-food) | CC BY 4.0 (credit required) | **Verified.** One mesh, 8 material groups: `Bun`, `Bun_Crumb`, `Patty`, `Cheese_Slice`, `Pickle`, `Onion`, `Ketchup`, `Mustard`. The bun is **one piece** from base to top. No tomato, no lettuce. | 5,379 tris, 273 KB, PBR textures, realistic look | **Downloaded and rendering.** Best look of the two, but it cannot be split into bun halves. |
 | D | [Exploded Burger — ARTEL_3D_STUDIO, Sketchfab](https://sketchfab.com/3d-models/exploded-burger-3d-food-model-5e7bf90cdb8b45e79e521bd151d008bc) | Unverified / likely paid | Exploded by design, PBR textured | 498.8k tris | Visually closest to the brief. Licence and price unknown. Needs user purchase or approval. |
 | E | [Burger — jonas_hilschmann, Sketchfab](https://sketchfab.com/3d-models/burger-stylized-3d-food-model-38b2358e3c494380b387c089ec905b70) | CC BY 4.0 | Unverified | 499.2k tris, PBR maps | High detail, heavy for mobile. Part separation must be checked. |
 | F | [CGTrader free "BURGER 3D MODEL hamburger"](https://www.cgtrader.com/free-3d-models/food/miscellaneous/burger-3d-model-hamburger) | Free, royalty-free (site terms) | Unverified | 928k tris | Too heavy for web without heavy decimation. |
 | G | Build it procedurally in R3F | Owned by us | Full control, every part is a mesh | Depends on texture work | No licence risk, exact exploded control, but needs CC0 PBR food textures and time. |
 
-### Recommendation
+### Phase 3 verification result (2026-12-09)
 
-**Route G with an A/B test first**, unless the user prefers otherwise:
+Inspected with `scripts/inspect-glb.cjs`, then rendered in
+`/model-lab` with three.js through React Three Fiber.
 
-1. In Phase 3, download candidate **B** (CC BY 4.0, confirmed separate
-   ingredients) and the CC0 **A** kit, and inspect the real mesh trees with a
-   small GLTF script. This is cheap and settles what is really separable.
-2. If B's geometry is usable, retexture it with CC0 PBR maps (bun, beef,
-   lettuce, tomato, cheese, sauce) and optimise with `gltf-transform`
-   (weld, prune, Draco or meshopt, texture resize to 1–2k).
-3. If neither reads as premium, build a procedural burger from primitives
-   (lathe/cylinder buns, patty with grill-mark normal map, ruffled lettuce
-   plane, cheese slices) so every part is authored for the exploded view.
+- **Kenney burger is the working model.** All six parts render, each part can
+  be hidden and shown on its own, and the parts map cleanly to the storyboard
+  ingredients (the kit calls lettuce `salad`). It needs its sidecar texture
+  `Textures/colormap.png`, which is stored next to the GLB.
+- **Vinish is the better-looking model**, but its bun is one mesh, and it has
+  no tomato or lettuce. It cannot carry a split-bun exploded story without
+  new geometry.
+- **Sketchfab (B, D, E) was not tested.** Their download flow needs a signed-in
+  Sketchfab account.
 
-Option D is the best-looking but needs a paid licence the user must buy.
-No low-quality placeholder will be shipped silently.
+### Recommendation for the final model
+
+1. Build and tune the scroll story on **A (Kenney)** now: it proves every
+   animation stage with zero licence risk.
+2. In parallel, pick the final look before Phase 4 is signed off:
+   - buy high-detail **D** (best look, needs a licence purchase), or
+   - commission/build **G** (procedural or custom, full control), or
+   - retexture **B** after a manual Sketchfab download by the user.
+3. Keep the part-mapping layer so a new GLB only needs a new entry in
+   `constants/burger-variants.ts`.
+
+A stylised model must not silently ship as the final "photoreal" product.
+The upgrade decision is recorded in ADR-003 and needs user approval.
 
 ### Model part naming contract (for Phase 3)
 

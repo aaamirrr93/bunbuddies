@@ -47,13 +47,18 @@ module.
 named ingredients and a clear commercial licence was found. See
 `docs/asset-inventory.md`.
 
+**Phase 3 test result (2026-12-09).** Kenney Food Kit burger: 6 separate named
+meshes, CC0, 294 tris — works, but looks like a game asset. Vinish double
+cheeseburger: realistic, CC BY 4.0, but one merged mesh and the bun is not
+split. Sketchfab models could not be downloaded (account required).
+
 **Options.**
 - A. Kenney Food Kit (CC0, stylised, parts separable).
 - B. Sketchfab "Burger" by Kinga Kroliczek (CC BY 4.0, ingredients not joined).
 - C. Pay for a high-detail exploded PBR model (licence to be bought).
 - D. Author a procedural burger in R3F from primitives + CC0 PBR textures.
 
-**Recommendation.** Test A and B against the real mesh trees first, then either
-retexture B or go procedural (D). Decide in Phase 3, with the user.
-
-**Decision.** _Pending._
+**Decision (provisional).** Kenney burger is the working model for Phases 4–7,
+so the animation pipeline is not blocked. The final look is still open: buy a
+high-detail model, retexture B, or build G. This needs the user's answer before
+the hero scene is approved.

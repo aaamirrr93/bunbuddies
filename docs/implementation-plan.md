@@ -136,7 +136,19 @@ for menu data during discovery. This plan keeps the phase order of
 9. **Reduced motion and no WebGL.**
    Both need a static, readable story path with the menu and CTA reachable.
 
-## 6. What Phase 1 does not change
+## 6. Phase 3 result (2026-12-09)
+
+- Installed `three`, `@react-three/fiber` and `@react-three/drei`.
+- Downloaded and verified two burger GLBs into `public/models/burger/`:
+  Kenney (CC0, 6 separate parts) and vinish.dev (CC BY 4.0, look comparison).
+- Added the model layer in `features/burger-experience/`: part indexing, model
+  normalisation, lighting, lazy canvas, WebGL fallback.
+- `/model-lab` (noindex) shows both models and toggles each Kenney part.
+- `scripts/inspect-glb.mjs` prints the node, mesh and material tree of a GLB.
+
+Open decision: the final model look (ADR-003).
+
+## 7. What Phase 1 does not change
 
 No application code, no dependency install, no `app/` edits. Only `docs/`
 is added.
