@@ -5,7 +5,7 @@ Short records. One decision each.
 ## ADR-001 — Keep the root-level `app/` layout
 
 **Date:** 2026-12-09
-**Status:** proposed (needs approval with Phase 1)
+**Status:** accepted (Phase 2 started on 2026-12-09)
 
 **Context.** `structure.md` §4 draws the tree under `src/`. The repository is a
 `create-next-app` project with `app/`, `components/`, `lib/` at the root, and

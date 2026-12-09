@@ -9,7 +9,7 @@
 
 | Item | State |
 | --- | --- |
-| Git repository | **None.** `git status` returns `fatal: not a git repository`. No branch, no remote, no history. |
+| Git repository | **Yes** (set up by the user on 2026-12-09): branch `main`, remote `origin`. |
 | Framework | Next.js **16.4.6** (App Router, Turbopack build/dev) |
 | React | **19.3.0** |
 | Language | TypeScript **strict: true**, `noEmit: true`, path alias `@/* → ./*` |
@@ -101,11 +101,7 @@ for menu data during discovery. This plan keeps the phase order of
 
 ## 5. Missing assets and risks
 
-1. **No Git repository.**
-   The brief requires commits and safe pushes. Nothing can be committed or
-   pushed until the user approves `git init` and gives a remote. This is a
-   hard blocker for §15 of `structure.md`.
-2. **Menu data is not verifiable from this machine.**
+1. **Menu data is not verifiable from this machine.**
    `https://snappfood.ir/restaurant/menu/...r55869/` answers **HTTP 403**
    (Cloudflare error page) to a normal browser user-agent. `structure.md`
    holds a list of names and five price figures from an earlier manual

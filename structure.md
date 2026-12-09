@@ -272,6 +272,8 @@ bun-buddies/
 └── README.md
 ```
 
+The repository keeps `app/`, `components/`, `lib/` at the project root instead of `src/` (ADR-001 in `docs/decisions/001-architecture-decisions.md`). All other layer rules apply unchanged.
+
 Do not create empty folders merely to match this tree. Create folders
 when their responsibilities are implemented. Keep the root
 `structure.md` as the canonical architecture document unless the
